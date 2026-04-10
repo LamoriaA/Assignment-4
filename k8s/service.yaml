@@ -1,0 +1,13 @@
+# Kubernetes Service to expose the app using NodePort
+apiVersion: v1
+kind: Service
+metadata:
+  name: finance-tracker-service
+spec:
+  type: NodePort
+  selector:
+    app: finance-tracker
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30001

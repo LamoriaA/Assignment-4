@@ -1,0 +1,22 @@
+services:
+  # Node.js application service
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/financedb
+    depends_on:
+      - mongo
+
+  # MongoDB service
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+# Named volume to persist MongoDB data
+volumes:
+  mongo-data:
